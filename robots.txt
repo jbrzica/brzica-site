@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://brzicaweddings.com/sitemap.xml
