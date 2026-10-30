@@ -35,9 +35,17 @@ button{font:inherit;color:inherit}
 body:has(#ovl.on) .top{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
 .ovl{position:fixed;inset:0;z-index:50;background:var(--ovl);display:none;align-items:center;justify-content:center;padding:90px 6vw 40px;overflow:auto}
 .ovl.on{display:flex}
-.ovl nav{display:flex;flex-direction:column;align-items:center;text-align:center}
-.ovl a{font:300 clamp(48px,9vw,110px)/1.1 "Cormorant Garamond",Georgia,serif;padding:.06em 0}
-.ovl a:hover{color:var(--acc)}
+.ovl:focus{outline:none}
+.ovl nav{display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(14px,3.2vh,30px)}
+.ovl.on nav a{animation:mnu .45s ease both}
+.ovl.on nav a:nth-child(2){animation-delay:.07s}.ovl.on nav a:nth-child(3){animation-delay:.14s}
+@keyframes mnu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ovl a{font:300 clamp(38px,7.5vw,84px)/1.15 "Cormorant Garamond",Georgia,serif;padding:.04em .1em;position:relative}
+.ovl a::after{content:"";position:absolute;left:50%;right:50%;bottom:-2px;height:1px;background:var(--acc);transition:left .3s,right .3s}
+.ovl a:hover,.ovl a:focus-visible{color:var(--acc)}
+.ovl a:hover::after,.ovl a:focus-visible::after{left:.1em;right:.1em}
+.ovl a:focus-visible{outline:none}
+@media (prefers-reduced-motion:reduce){.ovl.on nav a{animation:none}}
 @media(max-width:520px){.logo{font-size:10px;letter-spacing:.18em}.pill.sm{padding:8px 8px;font-size:9px;letter-spacing:.16em}.topr{gap:0}.top{padding-left:5vw;padding-right:5vw}}
 
 /* raspored */
@@ -61,7 +69,7 @@ section.wide{padding-top:clamp(92px,11vw,122px);padding-bottom:clamp(30px,4vw,50
 .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 @media(max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr);gap:6px}}
-.ph{position:relative;display:block;padding:0;aspect-ratio:4/5;overflow:hidden;background:var(--bg2);border:0;cursor:zoom-in}
+.ph{position:relative;display:block;padding:0;aspect-ratio:2/3;overflow:hidden;background:var(--bg2);border:0;cursor:zoom-in}
 .ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .ph:hover img{transform:scale(1.04)}
 .view{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.3);color:#fff;font-size:11px;letter-spacing:.3em;opacity:0;transition:.3s}

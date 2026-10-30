@@ -29,7 +29,7 @@
   <a class="logo" href="/">Roman Brzica Weddings</a>
   <div class="topr"><a id="lang" class="pill sm" href="/en/contact/" hreflang="en" lang="en">EN</a><button id="menubtn" class="pill sm" type="button" aria-expanded="false" aria-controls="ovl" data-open="Izbornik" data-close="Zatvori">Izbornik</button></div>
 </header>
-<div id="ovl" class="ovl" hidden role="dialog" aria-modal="true" aria-label="Izbornik"><nav aria-label="Izbornik"><a href="/">Početna</a><a href="/o-nama/">O nama</a><a href="/kontakt/">Kontakt</a></nav></div>
+<div id="ovl" class="ovl" tabindex="-1" hidden role="dialog" aria-modal="true" aria-label="Izbornik"><nav aria-label="Izbornik"><a href="/">Početna</a><a href="/o-nama/">O nama</a><a href="/kontakt/" aria-current="page">Kontakt</a></nav></div>
 <main class="page">
   <div class="two"><h1>Javite nam se</h1><div class="txt"><p class="it">Recite nam datum i lokaciju, odgovaramo unutar 48 sati.</p><p>Kompletnu ponudu šaljemo nakon upita.</p></div></div>
   <form id="f" data-endpoint="https://api.web3forms.com/submit" data-mail="info@brzicaweddings.com" data-ok="Hvala! Odgovaramo unutar 48 sati." data-err="Slanje nije uspjelo. Pokušajte ponovno ili nas kontaktirajte na Instagramu." data-off="Forma trenutno nije dostupna. Kontaktirajte nas na Instagramu." data-subject="Upit za vjenčanje – ">
@@ -43,7 +43,7 @@
     <label><span>Mjesto vjenčanja *</span><input name="venue" type="text" required autocomplete="off"></label>
     <label><span>Wedding planner (ako ga imate)</span><input name="planner" type="text" autocomplete="off"></label>
     <label><span>Okvirni broj gostiju</span><input name="guests" type="text" autocomplete="off"></label>
-    <label><span>Okvirni budžet za fotografiju</span><select name="budget"><option value=""></option><option value="Do 2.000 €">Do 2.000 €</option><option value="2.000 – 3.500 €">2.000 – 3.500 €</option><option value="3.500 – 5.000 €">3.500 – 5.000 €</option><option value="Preko 5.000 €">Preko 5.000 €</option></select></label>
+    <label><span>Okvirni budžet za fotografiju</span><input name="budget" type="text" autocomplete="off"></label>
     <label class="full"><span>Opis *</span><textarea name="message" rows="5" required placeholder="Recite nam nešto o sebi i planovima za vaš dan"></textarea></label>
     <p class="pnote full">Slanjem upita prihvaćate našu <a href="/privatnost/">politiku privatnosti</a>.</p>
     <div class="full"><button class="pill" type="submit">Pošalji upit</button></div>
@@ -53,7 +53,7 @@
 
 <footer>
   <nav class="fnav" aria-label="Poveznice"><a href="/">Početna</a><a href="/o-nama/">O nama</a><a href="/kontakt/">Kontakt</a><a href="https://www.instagram.com/romanbrzica_weddings/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/fotovideobrzica/" target="_blank" rel="noopener">Facebook</a></nav>
-  <div class="legal">© 2026 Roman Brzica Weddings · Foto Brzica, vl. Roman Brzica, Kralja Tomislava 6, 31400 Đakovo, OIB 91561514401, info@brzicaweddings.com</div>
+  <div class="legal">© 2026 Roman Brzica Weddings</div>
   <div class="fpriv"><a href="/privatnost/">Politika privatnosti</a></div>
 </footer>
 <script src="/js/main.js" defer></script>

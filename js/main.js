@@ -2,8 +2,12 @@
   "use strict";
   var $ = function (s) { return document.querySelector(s); };
   var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
-  var body = document.body;
+  var body = document.body, docL = [];
   function setInert(on) { $$("main, footer").forEach(function (el) { el.inert = on; }); }
+  function onKey(fn) { document.addEventListener("keydown", fn); docL.push(fn); }
+
+  function init() {
+  docL.splice(0).forEach(function (f) { document.removeEventListener("keydown", f); });
 
   // --- izbornik preko cijelog ekrana -----------------------------------
   var btn = $("#menubtn"), ovl = $("#ovl");
@@ -13,11 +17,11 @@
     btn.textContent = open ? btn.dataset.close : btn.dataset.open;
     body.classList.toggle("noscroll", open);
     setInert(open);
-    if (open) $("#ovl a").focus(); else btn.focus();
+    if (open) ovl.focus(); else btn.focus();
   }
   btn.addEventListener("click", function () { setMenu(ovl.hidden); });
   $$("#ovl a").forEach(function (a) { a.addEventListener("click", function () { if (!ovl.hidden) setMenu(false); }); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !ovl.hidden) setMenu(false); });
+  onKey(function (e) { if (e.key === "Escape" && !ovl.hidden) setMenu(false); });
 
   // --- galerija preko cijelog ekrana (samo na glavnoj stranici) -------
   var lb = $("#lb");
@@ -47,7 +51,7 @@
       var dx = e.changedTouches[0].clientX - startX;
       if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
     });
-    document.addEventListener("keydown", function (e) {
+    onKey(function (e) {
       if (!lb.classList.contains("on")) return;
       if (e.key === "Escape") close();
       if (e.key === "ArrowLeft") show(cur - 1);
@@ -83,4 +87,34 @@
       }
     });
   }
+  }
+  init();
+
+  // --- promjena jezika bez osvježavanja i bez skoka na vrh ---------------
+  var META = ["meta[name=description]", "meta[property='og:title']", "meta[property='og:description']", "meta[property='og:url']", "meta[property='og:locale']", "meta[property='og:locale:alternate']", "link[rel=canonical]"];
+  function swap(url, push) {
+    var y = window.scrollY, root = document.documentElement;
+    fetch(url, { credentials: "same-origin" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (t) {
+      var d = new DOMParser().parseFromString(t, "text/html");
+      document.title = d.title; root.lang = d.documentElement.lang;
+      META.forEach(function (sel) {
+        var o = document.querySelector(sel), n = d.querySelector(sel);
+        if (o && n) { if (o.hasAttribute("content")) o.setAttribute("content", n.getAttribute("content")); if (o.hasAttribute("href")) o.setAttribute("href", n.getAttribute("href")); }
+      });
+      Array.prototype.slice.call(d.body.querySelectorAll("script")).forEach(function (sc) { sc.remove(); });
+      var keep = document.querySelector("body > script");
+      body.className = d.body.className;
+      body.innerHTML = d.body.innerHTML;
+      if (keep) body.appendChild(keep);
+      root.style.scrollBehavior = "auto"; window.scrollTo(0, y); root.style.scrollBehavior = "";
+      if (push) history.pushState({}, "", url);
+      init();
+    }).catch(function () { location.href = url; });
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("#lang");
+    if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault(); swap(a.href, true);
+  });
+  window.addEventListener("popstate", function () { swap(location.href, false); });
 })();
