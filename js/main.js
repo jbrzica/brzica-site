@@ -72,6 +72,7 @@
       e.preventDefault();
       if (form.elements._gotcha.value) return;
       var d = form.dataset, fd = new FormData(form), ak = form.elements.access_key;
+      fd.delete("_gotcha");
       fd.set("_subject", d.subject + fd.get("name"));
       fd.set("subject", d.subject + fd.get("name"));
       if (d.endpoint && (!ak || ak.value)) {
