@@ -60,10 +60,10 @@ section.wide{padding-top:clamp(92px,11vw,122px);padding-bottom:clamp(30px,4vw,50
 .it{font-style:italic}
 .eyebrow{font-size:10px;letter-spacing:.3em;color:var(--fg);margin-bottom:22px;line-height:1.4}
 .txt h1{margin-bottom:26px}
-.frame{border:1px solid var(--line);padding:clamp(18px,4vw,56px)}
+.frame{border:1px solid var(--line);padding:clamp(14px,2.2vw,30px)}
 @media(max-width:800px){.two{grid-template-columns:1fr;gap:26px}}
 .page{max-width:1400px;margin:0 auto;padding:clamp(120px,14vw,170px) 4vw clamp(60px,8vw,100px)}
-.pic{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.pic{display:block;width:100%;height:auto;object-fit:cover}
 
 /* galerija */
 .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
