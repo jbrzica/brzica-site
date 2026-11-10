@@ -31,3 +31,89 @@
   for = "/js/*"
   [headers.values]
     Cache-Control = "public, max-age=3600"
+
+# Trajna preusmjeravanja sa starih adresa (HR je bio na /, EN na /en/)
+[[redirects]]
+  from = "/en/"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/about/"
+  to = "/about/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/about"
+  to = "/about/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/contact/"
+  to = "/contact/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/contact"
+  to = "/contact/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/privacy/"
+  to = "/privacy/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/privacy"
+  to = "/privacy/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/o-nama/"
+  to = "/hr/o-nama/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/o-nama"
+  to = "/hr/o-nama/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/kontakt/"
+  to = "/hr/kontakt/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/kontakt"
+  to = "/hr/kontakt/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privatnost/"
+  to = "/hr/privatnost/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privatnost"
+  to = "/hr/privatnost/"
+  status = 301
+  force = true
+
