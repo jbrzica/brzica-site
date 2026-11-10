@@ -8,6 +8,12 @@
 
   function init() {
   docL.splice(0).forEach(function (f) { document.removeEventListener("keydown", f); });
+  var vd = document.querySelector(".vid video");
+  if (vd && window.matchMedia) {
+    if (matchMedia("(max-width: 700px)").matches) { vd.querySelector("source").src = "/images/video/intro-m.mp4"; vd.load(); }
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { vd.removeAttribute("autoplay"); vd.pause(); }
+    else { var pl = vd.play(); if (pl && pl.catch) pl.catch(function () {}); }
+  }
 
   // --- izbornik preko cijelog ekrana -----------------------------------
   var btn = $("#menubtn"), ovl = $("#ovl");
